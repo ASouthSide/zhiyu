@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="application-version" content="2.1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src 'self' blob:; connect-src https: http://127.0.0.1:* http://localhost:*; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>知屿 · 本地科研助手</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%0A%20%3Cdefs%3E%0A%20%20%3ClinearGradient%20id%3D%22page-c%22%20x1%3D%220.22%22%20y1%3D%220%22%20x2%3D%220.72%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23abaaff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236477ff%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22page-a%22%20x2%3D%220.4%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cae2ff%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22page-b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.6%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2387dfff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23578aff%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3C%2Fdefs%3E%0A%20%3Ccircle%20cx%3D%2211.4%22%20cy%3D%229.5%22%20r%3D%224%22%20fill%3D%22%23ffc575%22%2F%3E%0A%20%3Cpath%20fill%3D%22url(%23page-b)%22%20d%3D%22M8.8%2022.9%2020.6%203.4c.7-1.2%202.4-.8%202.4.6v24.4l-5.5.2z%22%2F%3E%0A%20%3Cpath%20fill%3D%22url(%23page-c)%22%20d%3D%22M22.8%2019.3%2033%207.6c.9-1%202.2-.5%202.2.7V26l-14.1%207V24a7%207%200%200%201%201.7-4.7Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22url(%23page-a)%22%20d%3D%22M2%2016.7c0-1.3%201.3-1.9%202.3-1.3l12%206.5a7%207%200%200%201%203.6%206.1v10L4.1%2029.7A4%204%200%200%201%202%2026.2Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22url(%23page-b)%22%20d%3D%22M40%2016.7a1.5%201.5%200%200%200-2.3-1.3l-12%206.5a7%207%200%200%200-3.6%206.1v10l15.8-8.3a4%204%200%200%200%202.1-3.5Z%22%2F%3E%0A%3C%2Fsvg%3E%0A">
@@ -1512,11 +1513,11 @@ dialog.quick-search[open]{display:flex;flex-direction:column}
     translate:-102% 0;transition:none
   }
   :root:not([data-motion=off]) #app.drawer-leaving:not(.nav-open) #nav{
-    transition:translate .23s cubic-bezier(.38,0,.8,.28),visibility 0s .23s
+    transition:translate .265s cubic-bezier(.34,.02,.24,1),visibility 0s .265s
   }
   :root:not([data-motion=off]) #app.nav-open #nav{
     visibility:visible;pointer-events:auto;translate:0 0;
-    transition:translate .29s cubic-bezier(.18,.78,.2,1),visibility 0s
+    transition:translate .345s cubic-bezier(.19,.86,.22,1),visibility 0s
   }
   :root:not([data-motion=off]) #app #shade{
     display:block;position:fixed;inset:0;border-radius:0;z-index:5;background:#0d1a375c;backdrop-filter:blur(2px);
@@ -1525,23 +1526,75 @@ dialog.quick-search[open]{display:flex;flex-direction:column}
   :root:not([data-motion=off]) #app.nav-open #shade{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s,visibility 0s}
 }
 /* The moving selection sits behind the labels. */
-.writing-modes,.ai-options>div,.ai-modes{position:relative}
-.writing-modes,.qa-tabs,.ai-options>div,.ai-modes{isolation:isolate}
-:is(.writing-modes,.qa-tabs,.ai-options>div,.ai-modes):has(>.moving-pill)>button[aria-pressed=true]{
+.writing-modes,.ai-options>div,.ai-modes,.practice-tabs{position:relative}
+.writing-modes,.qa-tabs,.ai-options>div,.ai-modes,.practice-tabs{isolation:isolate}
+:is(.writing-modes,.qa-tabs,.ai-options>div,.ai-modes,.practice-tabs):has(>.moving-pill)>button[aria-pressed=true]{
   background:transparent!important;box-shadow:none!important;border-color:transparent;transition:none
 }
 .moving-pill{position:absolute;pointer-events:none;z-index:-1;border-radius:8px;background:var(--bg);box-shadow:0 2px 5px #19254914,0 0 0 1px var(--line)}
 [data-theme=dark] .writing-modes .moving-pill{background:var(--hover)}
 .ai-modes .moving-pill{background:var(--soft);border:1px solid var(--brand);border-radius:12px}
-.qa-tabs .level-bars{height:16px;display:inline-flex;align-items:flex-end;gap:1px}
-.qa-tabs .level-bars i{width:2px;background:currentColor;border-radius:2px;transform-origin:bottom}
-.qa-tabs button:has(.level-bars) svg{display:none}
-.qa-grid{position:relative}
-.qa-grid>.leaving-pane{display:block!important;position:absolute;inset:0 0 auto;pointer-events:none;max-height:100%;overflow:clip;z-index:-1}
-.qa-grid:has(.leaving-pane){isolation:isolate}
-@media(max-width:760px){
-  #app:not(.on-desk)>:is(#browser,#reader).leaving-pane{display:flex!important;position:absolute;inset:0;pointer-events:none;z-index:-1}
+.practice-tabs .moving-pill{background:var(--soft);border:1px solid var(--outline)}
+:is(.writing-modes,.qa-tabs,.ai-options>div,.ai-modes,.practice-tabs):has(>.moving-pill)>button{
+  transition-property:color;transition-duration:.14s
 }
+.qa-grid{position:relative}
+.qa-grid>.leaving-pane{display:block!important;position:absolute;inset:0 0 auto;pointer-events:none;z-index:-1}
+.qa-grid:has(.leaving-pane){isolation:isolate;overflow-x:clip;overflow-clip-margin:9px}
+#app #desk .lake-resize{
+  height:var(--lake-height);margin-bottom:var(--lake-shift);
+  overflow:hidden;pointer-events:auto
+}
+/* Contain the sliding form before it can enlarge the native dialog's scroll
+   area. Keep vertical overflow visible for the dialog's own scrolling. */
+#dialog[open]>form{overflow-x:clip}
+@container home (max-width:760px){
+  #desk.answering .ask-lake.lake-resize .isle{display:block}
+}
+@media screen{
+  #app{--workspace-left:var(--nav-w)}
+  #app.nav-closed{--workspace-left:0px}
+  #app>.leaving-pane{pointer-events:none;user-select:none}
+  #app>#desk.leaving-pane{
+    display:block!important;position:absolute;inset:0 0 0 var(--workspace-left)
+  }
+  #app>.sheet-base{z-index:0}
+  #app>.sheet-face{z-index:1}
+  #app>#browser.leaving-pane,#app>#reader.leaving-pane{
+    display:flex!important;position:absolute;inset:0 0 0 var(--workspace-left)
+  }
+  #app>#reader.leaving-pane{left:calc(var(--workspace-left) + var(--list-w))}
+}
+@media screen and (min-width:761px){
+  #app>#desk.sheet-base{z-index:2}
+  .sheet-edge{position:absolute;inset:0 0 0 var(--workspace-left);z-index:3;pointer-events:none}
+  .sheet-edge::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;
+    background:var(--glass-glint);box-shadow:4px 0 18px 7px #19315c12,1px 0 6px #22365326}
+  [data-theme=dark] .sheet-edge::after{box-shadow:6px 0 21px 7px #020b2238}
+}
+@media screen and (min-width:1051px){
+  #app>#nav{z-index:4}
+}
+@media screen and (max-width:1050px){
+  #app{--workspace-left:0px}
+}
+@media screen and (max-width:760px){
+  #app>#reader.leaving-pane{left:0}
+  #app>.sheet-face{box-shadow:-1px 0 0 #61799b12,-10px 0 26px #0e214b17}
+  [data-theme=dark] #app>.sheet-face{box-shadow:-1px 0 0 #b2caff0f,-12px 0 30px #050c2061}
+}
+@media screen and (min-width:1051px) and (prefers-reduced-motion:no-preference){
+  /* Let the rail recede behind the window edge. The main area keeps the user's
+     saved pane sizes throughout. Hidden controls are removed from tab order. */
+  :root:not([data-motion=off]) #app:not(.focus)>#nav{
+    transition:margin-left .305s cubic-bezier(.21,.84,.26,1),visibility 0s
+  }
+  :root:not([data-motion=off]) #app.nav-closed:not(.focus)>#nav{
+    display:flex;visibility:hidden;pointer-events:none;margin-left:calc(-1 * var(--nav-w));
+    transition:margin-left .265s cubic-bezier(.3,.08,.24,1),visibility 0s .265s
+  }
+}
+
 @media(prefers-reduced-motion:reduce){*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
 :root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after,:root[data-motion=off] *::backdrop{
   transition:none!important;animation:none!important;scroll-behavior:auto!important
@@ -1741,6 +1794,31 @@ dialog.exercise-modal{width:min(776px,calc(100vw - 28px))}
   #exercise-text,#exercise-result{height:min(23dvh,168px);font-size:14px}
   .practice-tabs button{font-size:12px;padding:6px}
 }
+
+/* Updates share the app's local visual language and never cover the editor. */
+#release-note{
+  display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;margin-top:18px;
+  border-radius:15px;border:1px solid color-mix(in srgb,var(--outline) 55%,var(--line));
+  background:linear-gradient(108deg,var(--soft),var(--bg) 92%);
+  box-shadow:var(--panel-shadow);font-size:13px
+}
+#release-note .release-art{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:var(--bg);box-shadow:var(--panel-shadow);color:var(--accent)}
+#release-note div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;margin-right:auto}
+#release-note b{font-size:14px;font-weight:600}
+#release-note div span{color:var(--muted)}
+#release-note button{font-size:13px;min-height:34px;flex:none}
+#release-read{color:var(--accent);gap:3px;padding-inline:5px}
+#release-read:hover{background:var(--soft)}
+#release-history{color:var(--accent);font-size:13px;margin:6px 0 2px}
+@container home (max-width:600px){
+  #release-note{gap:5px;margin-top:13px;padding:9px 6px 9px 12px}
+  #release-note .release-art{display:none}
+  #release-note div span{font-size:12px;line-height:1.5}
+  #release-note b{font-size:13px}
+  #release-read{font-size:12px;padding-inline:2px}
+  #release-read svg{display:none}
+}
+
 
 /* Text stays on a high-contrast surface, even without backdrop blur. */
 .prose .note-properties,.prose .note-info{
@@ -6358,6 +6436,7 @@ function menu(anchor,html,align='end',w=196){
 }
 function dialog(title,body,submit='',fn,cls='',danger=false){
   dismissMenu();
+  motion.beforeDialog();
   modal.className=cls;
   modal.innerHTML=`<form novalidate>
     <header><h2 id="dialog-title">${esc(title)}</h2><button class="icon-button" type="button" aria-label="关闭" data-action="close-dialog">${icon('X',19)}</button></header>
@@ -8126,6 +8205,7 @@ let qa=null,recentType='all',showFolders=false;
 function exitDesk(){
   if(!isDesk())return;
   cancelAnswer();
+  motion.flushNotes();
   desk.hidden=true;
   if(!qa)question.value='';
   $('#desk-link').removeAttribute('aria-current');
@@ -8136,14 +8216,17 @@ function enterDesk(resume=false){
   leaveEdit();resetWritingView();clearQuery();releaseFiles();resetMatches();
   app.classList.remove('editing','detail','nav-open','focus','split-writing');
   app.classList.add('on-desk');view='all';key='';selected='';
-  paper.replaceChildren();$('#reader-bar').replaceChildren();
+  for(const media of paper.querySelectorAll('audio,video'))media.pause();
   $('#desk-link').setAttribute('aria-current','true');
   desk.hidden=false;
   if(!resume){scope.innerHTML='<option value="*">全部资料</option>';recentType='all'}
   if(!resume)forgetQA();
   $('.desk-search kbd').textContent=$('#hint').textContent;
   prefs.start='desk';writePrefs();
-  renderNav();renderList(true);
+  renderNav();
+  motion.holdNotes(()=>{
+    paper.replaceChildren();$('#reader-bar').replaceChildren();renderList(true);
+  });
   desk.scrollTop=resume&&qa?qa.scroll||0:0;
 }
 function updateConnection(){
@@ -8251,7 +8334,7 @@ function forgetQA(){
   question.value='';results.replaceChildren();results.hidden=true;$('#desk-home').hidden=false;
   desk.classList.remove('answering');$('#qa-jump')?.remove();
 }
-function clearQuestion(){forgetQA();desk.scrollTop=0;question.focus()}
+function clearQuestion(){motion.beforeSearch();forgetQA();desk.scrollTop=0;question.focus()}
 function cancelAnswer(){
   if(!qa?.job)return;
   qa.job.abort();qa.job=null;qa.answer=qa.lastAnswer||'';qa.error='已停止生成。';qa.partial='';
@@ -8266,6 +8349,7 @@ function startSearch(){
   cancelAnswer();
   question.blur();
   qa={question:text,scope:scope.value,items:searchDesk(text),answer:'',sources:[],partial:'',error:''};
+  if(results.hidden)motion.beforeSearch();
   renderResults();desk.scrollTop=0;
 }
 function selectSources(){
@@ -8299,7 +8383,8 @@ function switchQAPane(pane,scroll=false){
   if(scroll && $('.qa-tabs').offsetWidth>0){
     const tabs=$('.qa-tabs');
     const top=grid.getBoundingClientRect().top-desk.getBoundingClientRect().top-tabs.offsetHeight;
-    if(top<0||top>desk.clientHeight*.33)desk.scrollTop+=top;
+    // Keep the tabs still on a direct switch. Only lift a scrolled-away pane.
+    if(top<0)desk.scrollTop+=top;
   }
 }
 function passageMatches(str,terms){
@@ -8684,7 +8769,7 @@ function quickSearch(){
 // wait for an animation, and no previous note, attachment, or HTML is cloned.
 const motion=(()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const enabled=()=>prefs.motion!==false&&!reduce.matches&&!!Element.prototype.animate;
+  const enabled=()=>!document.hidden&&prefs.motion!==false&&!reduce.matches&&!!Element.prototype.animate;
   const running=new Set(),held=new Map(),presses=new WeakMap();
   function play(el,id,frames,duration,easing='linear',fill='none',delay=0){
     if(!enabled()||!el?.isConnected)return;
@@ -8750,8 +8835,10 @@ const motion=(()=>{
   function stop(){
     held.clear();
     for(const a of running){presses.delete(a.effect.target);a.cancel()}
-    retire();
-    $$('.moving-pill,.level-bars,.rail-motion').forEach(pill=>pill.remove());
+    retire();flushNotes();settleLake();
+    lakeStart=dialogBox=null;pills.clear();returning=false;
+    clearTimeout(drawerTimer);app.classList.remove('drawer-leaving');
+    $$('.moving-pill,.rail-motion').forEach(pill=>pill.remove());
     running.clear();
   }
   function pop(el,sign=1){
@@ -8760,39 +8847,163 @@ const motion=(()=>{
     })),360);
   }
   const glide='cubic-bezier(.22,1,.36,1)';
+  const clamp=(value,low=0,high=1)=>Math.max(low,Math.min(high,value));
+  // Resume from the same sample even if the destination was rebuilt by renderBar.
+  function position(track,x){
+    if(!track||track.a.playState==='idle')return {x,v:0};
+    if(track.a.playState==='finished')return {x:track.end,v:0};
+    return track.curve(track.a.currentTime||0);
+  }
+  const arrivals=new WeakMap();
   function enter(el,dir=1,vertical=false,distance=24){
-    if(!el?.getClientRects().length)return;
-    const d=dir*distance;
-    play(el,'page',[
-      {opacity:.05,translate:vertical?'0 '+d+'px':d+'px 4px',scale:'.988'},
-      {opacity:1,translate:'0px 0px',scale:'1'}
-    ],245,glide);
+    if(!enabled()||!el?.getClientRects().length)return;
+    const old=arrivals.get(el);
+    const moving=old&&old.vertical===vertical&&old.a.playState==='running';
+    // Replacing text mid-flight shouldn't briefly erase the whole reading pane.
+    const from=moving?position(old,0):{x:dir*distance,v:0};
+    const x=moving?clamp(from.x,-distance,distance):from.x;
+    const alpha=moving?Math.max(.54,Number(getComputedStyle(el).opacity)):.22;
+    const curve=spring(x,clamp(from.v,-170,170),0,27,.89),ms=moving?215:255;
+    const a=play(el,'page',sample(curve,ms,0,v=>({
+      translate:vertical?'0 '+v+'px':v+'px 0',
+      opacity:1-(1-alpha)*clamp(Math.abs(v)/(Math.abs(x)||1))**2
+    })),ms);
+    arrivals.set(el,{curve,a,end:0,vertical});
   }
   function stagger(root,selector){
-    const rows=[...root.querySelectorAll(selector)].filter(e=>e.offsetWidth).slice(0,6);
+    if(!enabled())return;
+    const rows=[...root.querySelectorAll(selector)].slice(0,6).filter(e=>e.offsetWidth);
     rows.forEach((el,i)=>play(el,'card',[
-      {opacity:.65,transform:'translateY('+(6+2*i)+'px)'},
+      {opacity:.74,transform:'translateY('+(4+i)+'px)'},
       {opacity:1,transform:'translateY(0px)'}
-    ],175,glide,'backwards',i*12));
+    ],170,glide,'backwards',i*13));
   }
-  let retiring=null;
+
+  // Only defer disposal of the existing read-only panes. The note state, save,
+  // focus and destination are committed synchronously. No document is copied.
+  let disposal=null,passage=null;
+  function flushNotes(){
+    const clear=disposal;disposal=null;
+    if(clear&&isDesk())clear();
+  }
+  function holdNotes(clear){
+    if(!enabled()||!last||last.desk||last.editing||last.focus||document.hidden)return clear();
+    disposal=clear;
+  }
   function retire(){
-    if(!retiring)return;
-    const {el,a}=retiring;retiring=null;
-    a.cancel();el.classList.remove('leaving-pane');el.inert=false;
+    if(!passage)return;
+    const old=passage;passage=null;
+    for(const a of old.effects)a.cancel();
+    old.edge?.remove();
+    for(const el of old.panes){
+      el.classList.remove('leaving-pane','sheet-face','sheet-base');
+      if(old.outgoing.includes(el))el.inert=false;
+    }
+    if(old.home&&old.end===0)flushNotes();
   }
-  function leave(el,dir){
+  // One shared spring drives BOTH surfaces. 0 = the parent, 1 = the child.
+  // Reversal uses position and velocity, with no timer, clone or input lock.
+  function exchange(base,top,forward,kind){
+    const home=base===desk,tabs=kind==='tabs',wide=kind==='wide';
+    const panes=[base,...top],dest=forward?1:0;
+    const same=passage&&passage.kind===kind&&panes.every((e,i)=>e===passage.panes[i]);
+    const {x,v}=position(same?passage:null,1-dest);
     retire();
-    if(!el||!el.isConnected)return;
-    el.inert=true;el.classList.add('leaving-pane');
-    const a=play(el,'departure',[
-      {translate:'0px 0px',scale:'1',opacity:1},
-      {translate:(-18*dir)+'px 0px',scale:'.985',opacity:0}
-    ],240,glide);
-    retiring={el,a};
-    const finish=()=>{if(retiring?.a===a)retire()};
-    a.addEventListener('finish',finish);a.addEventListener('cancel',finish);
+    if(!enabled()||panes.some(el=>!el?.isConnected)){if(home)flushNotes();return}
+    const outgoing=forward?[base]:top;
+    for(const el of outgoing){el.inert=true;el.classList.add('leaving-pane')}
+    if(!tabs){
+      base.classList.add('sheet-base');
+      top[0].classList.add('sheet-face');
+    }
+    const ms=Math.round((wide?340:tabs?310:355)*(.68+.32*Math.min(1,Math.abs(dest-x))));
+    const curve=spring(x,clamp(v,-4,4),dest,(wide?21:tabs?25:22)*(same?1.12:1),.93);
+    const effects=panes.map(el=>{
+      const parent=el===base;
+      const frames=sample(curve,ms,dest,f=>{
+        const t=clamp(f);
+        if(wide){
+          // The lake recedes as one opaque surface across BOTH desktop columns.
+          // A shared reveal edge prevents overlapping glyphs in either theme.
+          const r=(18*Math.sin(Math.PI*t))+'px';
+          return parent?{translate:-26*t+'px 0',clipPath:'inset(0 '+100*t+'% 0 0 round 0 '+r+' '+r+' 0)'}:
+            {translate:34*(1-t)+'px 0',opacity:.85+.15*t};
+        }
+        if(tabs)return {translate:((parent?-t:1-t)*106)+'% 0'};
+        // A full-width foreground sheet uncovers its slower parent on return.
+        return parent?{translate:(-24*t)+'% 0',opacity:1-.16*t}:
+          {translate:(100*(1-t))+'% 0'};
+      });
+      return play(el,outgoing.includes(el)?'departure':'page',frames,ms,'linear','both');
+    });
+    let edge;
+    if(wide){
+      edge=document.createElement('i');edge.className='sheet-edge';
+      edge.setAttribute('aria-hidden','true');app.append(edge);
+      effects.push(play(edge,'edge',sample(curve,ms,dest,f=>{
+        const t=clamp(f);
+        return {transform:'translateX(calc('+(-100*t)+'% - '+26*t+'px))',opacity:Math.sin(Math.PI*t)};
+      }),ms,'linear','both'));
+    }
+    const run=passage={kind,home,panes,outgoing,curve,edge,effects,a:effects[0],end:dest};
+    const finish=()=>{if(passage===run)retire()};
+    run.a.addEventListener('finish',finish);run.a.addEventListener('cancel',finish);
   }
+
+  // Read the current lake and form bounds before changing the search layout.
+  // Use a temporary clip instead of animating height or scaling the user's text.
+  let lakeStart=null,lakeMove=null;
+  function beforeSearch(){
+    if(!enabled()||!isDesk()||desk.scrollTop>65)return;
+    const lake=$('.ask-lake'),form=$('.ask-form');
+    const rect=lake.getBoundingClientRect(),field=form.getBoundingClientRect();
+    const height=lakeMove?position(lakeMove,rect.height).x:rect.height;
+    lakeStart={height,x:field.left-rect.left,y:field.top-rect.top};
+  }
+  function settleLake(){
+    if(lakeMove){
+      const move=lakeMove;lakeMove=null;
+      move.effects.forEach(a=>a.cancel());
+      move.lake.classList.remove('lake-resize');
+      move.lake.style.removeProperty('--lake-height');
+      move.lake.style.removeProperty('--lake-shift');
+    }
+  }
+  function moveLake(show){
+    const start=lakeStart;lakeStart=null;
+    const velocity=position(lakeMove,0).v;
+    settleLake();
+    const content=show?results:$('#desk-home');
+    if(!start)return enter(content,show?1:-1,true,16);
+    const lake=$('.ask-lake'),form=$('.ask-form');
+    const rect=lake.getBoundingClientRect(),field=form.getBoundingClientRect();
+    const dx=start.x-(field.left-rect.left),dy=start.y-(field.top-rect.top);
+    const end=rect.height,delta=start.height-end,height=Math.max(end,start.height);
+    if(Math.abs(delta)<2)return enter(content,show?1:-1,true,12);
+    const ms=330,curve=spring(start.height,clamp(velocity,-430,430),end,23,.94);
+    lake.style.setProperty('--lake-height',height+'px');
+    lake.style.setProperty('--lake-shift',(end-height)+'px');
+    lake.classList.add('lake-resize');
+    const mask=sample(curve,ms,end,h=>({clipPath:'inset(0 0 '+Math.max(0,height-h)+'px 0 round '+(show?15:18)+'px)'}));
+    const effects=[
+      play(lake,'lake',mask,ms,'linear','both'),
+      play(form,'anchor',sample(curve,ms,end,h=>({translate:dx*(h-end)/delta+'px '+dy*(h-end)/delta+'px'})),ms),
+      play(content,'page',sample(curve,ms,end,h=>({
+        translate:'0 '+(h-end)+'px',opacity:1-.65*clamp((h-end)/delta)
+      })),ms)
+    ];
+    if(!show)for(const child of [$('.ask-title'),$('#suggestions')])
+      effects.push(play(child,'caption',[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],180,glide,'backwards',112));
+    const art=lake.querySelector('.isle');
+    if(desk.clientWidth<=760&&art){
+      const frames=[{opacity:1,translate:'0 0'},{opacity:0,translate:'10px -9px'}];
+      effects.push(play(art,'coast',show?frames:frames.reverse(),200,glide,'both'));
+    }
+    const move=lakeMove={lake,curve,effects,a:effects[0],end};
+    const done=()=>{if(lakeMove===move)settleLake()};
+    move.a.addEventListener('finish',done);move.a.addEventListener('cancel',done);
+  }
+
   function fold(el,change){
     if(!enabled()||!el?.offsetWidth)return change();
     const height=el.getBoundingClientRect().height;
@@ -8804,51 +9015,88 @@ const motion=(()=>{
       450,'cubic-bezier(.34,1.3,.64,1)');
   }
 
-  const groupNames=['.writing-modes','.qa-tabs','.ai-modes','.ai-options'];
+  const groupNames=['.writing-modes','.qa-tabs','.ai-modes','.ai-options','.practice-tabs'];
+  const pills=new Map();
   function state(){
+    const dialog=modal.open?modal.className+' '+($('#dialog-title')?.textContent||''):'';
+    const step=dialog?$$('.ref-progress span').findIndex(s=>s.hasAttribute('aria-current')):-1;
     return {
       drawer:app.classList.contains('nav-open'),desk:isDesk(),results:!results.hidden,pane:qa?.pane,
       detail:narrow()&&app.classList.contains('detail'),
       focus:app.classList.contains('focus'),closed:app.classList.contains('nav-closed'),
       view,key,selected,query,editing,mode:preview?2:splitNote?1:0,
-      dialog:modal.open?modal.className+' '+($('#dialog-title')?.textContent||''):'',
+      dialog,step,
       groups:groupNames.map(g=>$$(g+' button').findIndex(b=>b.getAttribute('aria-pressed')==='true'))
     };
   }
-  // Model the two edges separately. The leading edge advances first and
-  // the trailing edge catches up with a short spring on direction changes.
+  // Animate the glass highlight in tray coordinates. The center and width
+  // have separate springs, so the leading edge stretches gently on takeoff.
+  // Offsets stay valid when the toolbar is re-created during a mode change.
   function indicator(group,from,to){
     const buttons=$$(group+' button'),a=buttons[from],b=buttons[to];
     if(!a?.offsetWidth||!b?.offsetWidth)return;
-    const tray=b.parentElement,prior=tray.querySelector('.moving-pill');
-    const origin=tray.getBoundingClientRect();
-    const start=(prior||a).getBoundingClientRect();
-    if(prior){prior.getAnimations().forEach(ani=>ani.cancel());prior.remove()}
+    const tray=b.parentElement,old=pills.get(group),box=el=>({
+      x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight
+    });
+    const start=box(a),end=box(b);
+    const resume=old&&old.width===tray.clientWidth&&old.to===from&&old.a.playState==='running';
+    const now=resume?old.at(old.a.currentTime||0):{...start,v:0};
+    if(old){old.a.cancel();old.pill.remove()}
     const pill=document.createElement('i');
-    pill.className='moving-pill';pill.setAttribute('aria-hidden','true');tray.append(pill);
-    const left=b.offsetLeft,right=tray.clientWidth-left-b.offsetWidth;
-    Object.assign(pill.style,{top:b.offsetTop+'px',height:b.offsetHeight+'px',left:left+'px',right:right+'px'});
-    const lead=from<to?'right':'left';
-    const slide=(edge,initial,end)=>{
-      const first=edge===lead;
-      return play(pill,edge,[{[edge]:initial+'px'},{[edge]:end+'px'}],first?250:450,
-        first?'cubic-bezier(.5,0,.2,1)':'cubic-bezier(.34,1.56,.64,1)','backwards',first?0:80);
+    pill.className='moving-pill';pill.setAttribute('aria-hidden','true');
+    Object.assign(pill.style,{top:'0',left:'0',height:end.h+'px',width:end.w+'px'});
+    tray.append(pill);
+    const speed=clamp(now.v,-700,700);
+    const center=spring(now.x,speed,end.x,25,.81);
+    const top=spring(now.y,0,end.y,25,.86);
+    const width=spring(now.w,0,end.w,25,.87),height=spring(now.h,0,end.h,25,.87);
+    const stretch=clamp(Math.abs(now.x-end.x)*.17,0,Math.min(24,end.w*.26));
+    const ms=355;
+    const at=t=>{
+      const {x,v}=center(t);
+      const swell=Math.sin(Math.PI*Math.min(1,t/216))**2;
+      return {x,v,y:top(t).x,w:width(t).x+stretch*swell,h:height(t).x*(1-.043*swell)};
     };
-    const l=slide('left',start.left-origin.left,left),r=slide('right',origin.right-start.right,right);
-    const tail=lead==='left'?r:l;
-    const finish=()=>pill.remove();
-    tail.addEventListener('finish',finish);tail.addEventListener('cancel',finish);
-    if(group==='.qa-tabs'){
-      for(const other of tray.querySelectorAll('.level-bars'))other.remove();
-      const bars=document.createElement('span');bars.className='level-bars';bars.setAttribute('aria-hidden','true');
-      b.prepend(bars);
-      const values=[5,9,15,12,6,10,4];
-      (to?values:values.reverse()).forEach((h,i)=>{
-        const bar=document.createElement('i');bar.style.height=h+'px';bars.appendChild(bar);
-        const wave=play(bar,'wave',[{transform:'scaleY(.18)'},{transform:'scaleY(1)'}],550,'cubic-bezier(.34,1.56,.64,1)','backwards',35*i);
-        if(i===6)wave.addEventListener('finish',()=>bars.remove());
-      });
+    const frames=Array.from({length:37},(_,i)=>{
+      const q=i===36?end:at(ms*i/36);
+      return {transform:'translate('+(q.x-end.w/2)+'px,'+(q.y+(q.h-end.h)/2)+'px) scale('+(q.w/end.w)+','+(q.h/end.h)+')'};
+    });
+    const ani=play(pill,'pill',frames,ms,'linear','both');
+    pills.set(group,{a:ani,pill,at,width:tray.clientWidth,to});
+    const finish=()=>{
+      if(pills.get(group)?.a===ani)pills.delete(group);
+      ani.cancel();pill.remove();
+    };
+    ani.addEventListener('finish',finish,{once:true});ani.addEventListener('cancel',finish,{once:true});
+    // Keep the icon in place, with a brief tactile acknowledgement of selection.
+    if(group==='.qa-tabs'||group==='.ai-modes')pop(b.querySelector('svg'),to>from?1:-1);
+  }
+
+  // Preserve the anchor of a dialog as its inner routes change. Animate the
+  // surface separately from its current form. Never retain password fields.
+  let dialogBox;
+  function beforeDialog(){
+    dialogBox=enabled()&&modal.open?modal.getBoundingClientRect():null;
+  }
+  function shiftDialog(p,n,back){
+    const reverse=p.step>=0&&n.step>=0&&p.step!==n.step?n.step<p.step:
+      back||modal.matches('.bibliography')||p.dialog.includes('ai-config');
+    const form=modal.querySelector('form');
+    if(!form)return;
+    const prev=dialogBox;dialogBox=null;
+    if(prev?.width&&prev.height){
+      const sx=clamp(prev.width/modal.offsetWidth,.935,Math.min(1.075,(innerWidth-8)/modal.offsetWidth));
+      const sy=clamp(prev.height/modal.offsetHeight,.925,Math.min(1.09,(innerHeight-8)/modal.offsetHeight));
+      if(Math.abs(sx-1)+Math.abs(sy-1)>.003){
+        play(modal,'resize',sample(spring(0,0,1,24,.88),300,1,t=>({
+          scale:(sx+(1-sx)*t)+' '+(sy+(1-sy)*t)
+        })),300);
+      }
     }
+    const body=form.querySelector('.dialog-body');
+    enter(body,reverse?-1:1,false,narrow()?32:22);
+    if(p.dialog!==n.dialog)enter($('#dialog-title'),reverse?-1:1,false,12);
+    if(n.step>=0)pop($('.ref-progress [aria-current] b'),reverse?-1:1);
   }
 
   // Align to the newly rendered rows, not stale coordinates from before a
@@ -8884,58 +9132,72 @@ const motion=(()=>{
   }
 
   let last,returning=false,drawerTimer;
+  // Follow visual order, including after the user reorders their folders.
+  function orderOf(s){
+    return $$('#nav-scroll [data-action]').findIndex(el=>
+      s.desk?el.id==='desk-link':s.view==='folder'||s.view==='tag'?
+        el.dataset.action===s.view&&el.dataset.key===s.key:
+        el.dataset.action==='view'&&el.dataset.key===s.view);
+  }
   function track(){
     const p=last,n=state(),back=returning;last=n;returning=false;
     if(!enabled()||!p)return;
     if(n.drawer!==p.drawer){
       clearTimeout(drawerTimer);
       app.classList.toggle('drawer-leaving',!n.drawer&&drawer());
-      if(!n.drawer)drawerTimer=setTimeout(()=>app.classList.remove('drawer-leaving'),250);
+      if(!n.drawer)drawerTimer=setTimeout(()=>app.classList.remove('drawer-leaving'),310);
     }
-    if(n.desk!==p.desk||n.detail!==p.detail||n.pane!==p.pane||n.results!==p.results)retire();
-    if(n.desk!==p.desk||n.view!==p.view||n.key!==p.key)rail(p);
+    const changed=n.view!==p.view||n.key!==p.key;
+    if(n.desk!==p.desk||changed)rail(p);
+    const switched=!!(n.dialog&&p.dialog&&(n.dialog!==p.dialog||n.step!==p.step));
+    if(switched)shiftDialog(p,n,back);
     for(let i=0;i<groupNames.length;i++){
       const a=p.groups[i],b=n.groups[i];
-      if(a>=0&&b>=0&&a!==b)indicator(groupNames[i],a,b);
-    }
-    if(n.dialog&&p.dialog&&p.dialog!==n.dialog){
-      enter($('#dialog .dialog-body'),n.dialog.includes('ai-config')?1:-1,false,18);
+      if(a<0||b<0||a===b||switched)continue;
+      indicator(groupNames[i],a,b);
+      if(groupNames[i]==='.practice-tabs')enter($('.exercise'),b>a?1:-1,false,16);
     }
     if(n.desk!==p.desk){
-      if(n.desk){enter(desk,-1);stagger(desk,n.results?'.qa-source,.qa-output':'.collection,.lab-tool')}
-      else{enter(listPane,1);enter(readerPane,1);stagger(listPane,'.note-item')}
+      lakeStart=null;settleLake();
+      if(n.desk&&!disposal){
+        retire();enter(desk,-1);
+      }else{
+        const mobile=narrow();
+        const panels=mobile?[(n.desk?p.detail:n.detail)?readerPane:listPane]:[listPane,readerPane];
+        exchange(desk,panels,!n.desk,mobile?'stack':'wide');
+      }
     }else if(n.desk){
       if(n.results!==p.results){
-        enter(n.results?results:$('#desk-home'),n.results?1:-1);
+        retire();moveLake(n.results);
         stagger(desk,n.results?'.qa-source,.qa-output':'.collection,.lab-tool');
-      }
-      else if(n.pane!==p.pane&&n.results&&$('.qa-tabs')?.offsetWidth){
-        const answer=n.pane==='answer';
-        leave($(answer?'.qa-sources':'.qa-output'),answer?1:-1);
-        enter($(answer?'.qa-output':'.qa-sources'),answer?1:-1);
-        if(!answer)stagger(results,'.qa-source');
+      }else if(n.pane!==p.pane&&n.results&&$('.qa-tabs')?.offsetWidth){
+        settleLake();
+        exchange($('.qa-sources'),[$('.qa-output')],n.pane==='answer','tabs');
       }
     }else if(n.detail!==p.detail){
-      leave(n.detail?listPane:readerPane,n.detail?1:-1);
-      enter(n.detail?readerPane:listPane,n.detail?1:-1);
-      if(!n.detail)stagger(listPane,'.note-item');
-    }else if(n.view!==p.view||n.key!==p.key){
-      enter($('#notes'),1,true,12);enter(paper,1,false,19);stagger(listPane,'.note-item');
+      exchange(listPane,[readerPane],n.detail,'stack');
+    }else if(changed){
+      const dir=orderOf(n)<orderOf(p)?-1:1;
+      enter($('#notes'),dir,true,15);
+      if(n.selected!==p.selected||!n.selected)enter(paper,back?-1:dir,!back&&!narrow(),18);
     }else if(n.selected!==p.selected&&n.query===p.query){
       const ids=$$('#notes .note-item').map(b=>b.dataset.key);
       const a=ids.indexOf(p.selected),b=ids.indexOf(n.selected);
-      enter(paper,back?-1:(a>=0&&b>=0&&a>b?-1:1),!back&&!narrow(),18);
+      const follow=back||!!$('#qa-jump');
+      enter(paper,back?-1:!follow&&a>=0&&b>=0&&a>b?-1:1,!follow&&!narrow(),follow?31:18);
     }else if(n.editing!==p.editing){
-      enter(paper,n.editing?1:-1,true,15);
+      enter(paper,n.editing?1:-1,true,13);
     }else if(n.mode!==p.mode){
-      enter(paper,n.mode>p.mode?1:-1,false,21);
+      enter(paper,n.mode>p.mode?1:-1,false,19);
       if(n.mode===1)enter($('#live-reading'),1,false,32);
     }else if(n.focus!==p.focus)enter(readerPane,n.focus?-1:1);
-    if(n.closed!==p.closed&&!drawer()){
-      if(!n.closed)enter(side,-1);
-      enter(n.desk?desk:listPane,n.closed?1:-1);
+    if(n.closed!==p.closed&&!drawer()&&!n.focus){
+      retire();
+      enter(n.desk?$('#desk-page'):listPane,n.closed?1:-1,false,24);
     }
+    if(disposal&&!passage)flushNotes();
   }
+
   function bind(){
     last=state();
     const observer=new MutationObserver(track);
@@ -8948,6 +9210,12 @@ const motion=(()=>{
     matchMedia('(max-width:1050px)').addEventListener('change',()=>app.classList.remove('drawer-leaving'));
     window.addEventListener('blur',stop);
     window.addEventListener('pagehide',stop);
+    document.addEventListener('visibilitychange',reset);
+    window.addEventListener('beforeprint',stop);
+    let viewport=innerWidth;
+    window.addEventListener('resize',()=>{
+      if(viewport!==innerWidth){viewport=innerWidth;reset()}
+    });
     matchMedia('(max-width:760px)').addEventListener('change',reset);
     document.addEventListener('pointerdown',e=>{
       if(e.button===0&&e.isPrimary)press(e,e.pointerId);
@@ -8970,7 +9238,7 @@ const motion=(()=>{
       if(!enabled())return;
       const btn=e.target.closest('button');
       if(!btn)return;
-      returning=!!btn.closest('#qa-jump');
+      returning=!!btn.closest('#qa-jump')||btn.matches('[id$="-back"],#ref-return,#paper-cancel,#bib-cancel,#bib-edit,#ai-edit,#ai-files');
       const action=btn.dataset.action,k=btn.dataset.key;
       if(action==='star'||action==='row-star'||action==='density'){
         // The toolbar and list can be rebuilt by this click. Animate the
@@ -8987,7 +9255,7 @@ const motion=(()=>{
     if(!enabled())return;
     play(row,'settle',sample(spring(delta,0,0,28,.79),305,0,y=>({transform:'translateY('+y+'px)'})),305);
   }
-  return {bind,fold,settle};
+  return {bind,fold,settle,holdNotes,flushNotes,beforeSearch,beforeDialog};
 })();
 
 // Optional private research edition. Library contents and the user-supplied
@@ -9123,12 +9391,80 @@ function markdownPractice(){
   input.oninput=draw;select(0);
 }
 
+// The hosted version marker is separate from the notebook and its backups.
+// Capture the legacy visit before the first call to enterDesk writes preferences.
+const appVersion=$('meta[name="application-version"]').content;
+const newsKey=storageKey+'.release';
+const wasHere=bootstrap.hosted&&!!prefs.start;
+function releaseInfo(){
+  dialog('知屿 '+appVersion+' 更新说明',`<div class="help">
+    <h3>往返切换</h3><p>工作台、列表和正文分层切换。快速返回时，动画从当前位置接续。问答页签和编辑模式的选中标记会跟随选择移动。</p>
+    <h3>文献与阅读</h3><p>从文献库进入对照阅读、链接导入或格式检查，再点返回，页面会按相反方向切换。双链和引用仍可逐层返回原位。</p>
+    <h3>按自己的习惯使用</h3><p>可在“设置 → 外观与阅读”关闭交互动效。系统的“减少动态效果”优先。</p>
+    <h3>本机资料</h3><p>本次更新沿用原来的浏览器资料库。请在同一设备、同一浏览器配置和原网址打开。更换设备或清除网站数据前，请先导出备份。</p>
+    </div>`,'知道了',null,'wide');
+}
+function releaseNotice(available=''){
+  const ready=!!available;
+  const mark=()=>{try{localStorage.setItem(newsKey,appVersion)}catch{}};
+  if(!ready){
+    let seen;
+    try{seen=localStorage.getItem(newsKey)}catch{return}
+    if(seen===appVersion)return;
+    if(!seen&&!wasHere&&!data.notes.length){mark();return}
+  }
+  const existing=$('#release-note');
+  if(existing?.dataset.release===(available||appVersion))return;
+  const note=document.createElement('aside');
+  note.id='release-note';note.setAttribute('aria-label','版本更新');
+  note.dataset.release=available||appVersion;
+  note.innerHTML=`<span class="release-art">${icon(ready?'RefreshCw':'Sparkles',17)}</span>
+    <div role="status"><b>${ready?'新版 '+esc(available)+' 已就绪':'已更新至 '+esc(appVersion)}</b><span>${ready?'完成手头工作后再刷新。':'笔记、问答与文献支持双向切换动效。'}</span></div>
+    <button id="release-read">${ready?'刷新更新':'查看变化'}${icon('ChevronRight',14)}</button>
+    <button class="icon-button" id="release-later" title="${ready?'稍后更新':'关闭提示'}" aria-label="${ready?'稍后更新':'关闭提示'}">${icon('X',16)}</button>`;
+  if(existing)existing.replaceWith(note);else $('#desk-home').prepend(note);
+  const dismiss=()=>{if(!ready)mark();note.remove()};
+  $('#release-later').onclick=dismiss;
+  $('#release-read').onclick=()=>{
+    if(!ready){dismiss();releaseInfo();return}
+    if(storage==='memory'||conflict)return toast('请先导出当前资料的备份，再手动刷新。','warn');
+    if(pending||editing||importing||recSession||modal.open||aiJob||qa||question.value.trim())
+      return toast('请先完成当前操作并确认内容已保存，再刷新。','warn');
+    if(aiConnection)return toast('刷新会清除临时 AI 连接。请确认已保存配置后手动刷新。','warn');
+    location.reload();
+  };
+  if(!isDesk()&&storage!=='memory'&&!editing&&!modal.open)
+    toast(ready?'新版已就绪，可在工作台刷新。':'知屿已更新至 '+appVersion+'，可在工作台查看变化。');
+}
+function listenForRelease(sw){
+  function ask(){sw.controller?.postMessage('zhiyu:version')}
+  sw.addEventListener('message',e=>{
+    const v=e.data?.version;
+    if(e.source!==sw.controller||e.data?.type!=='zhiyu:version'||typeof v!=='string'||!/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v))return;
+    const newer=v.split('.').map(Number),here=appVersion.split('.').map(Number);
+    const i=newer.findIndex((x,j)=>x!==here[j]);
+    if(i!==-1&&newer[i]>here[i])releaseNotice(v);
+  });
+  sw.addEventListener('controllerchange',ask);
+  ask();
+}
+
 let shellStatus='未缓存网页。可导出离线 HTML 副本，断网后直接打开。';
 async function prepareOfflineShell(){
+  releaseNotice();
   if(!window.isSecureContext||!navigator.serviceWorker||location.protocol==='file:')return;
   shellStatus='正在缓存空白应用页面，完成后可离线重新打开本站。';
   try{
-    await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    listenForRelease(navigator.serviceWorker);
+    const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    // A resumed tab may have stayed open between releases. Check only the
+    // same-origin worker, never the library, and never reload automatically.
+    let checked=Date.now();
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden&&navigator.onLine&&Date.now()-checked>15*60*1000){
+        checked=Date.now();registration.update().catch(()=>{});
+      }
+    });
     await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,18000))]);
     shellStatus='空白应用页面已缓存。此浏览器可断网重新打开本站，缓存可能被系统清理。';
   }catch{shellStatus='页面缓存不可用。需要断网重开时，请导出离线 HTML 副本。'}
@@ -9139,10 +9475,12 @@ function showLocalPrivacy(){
     <h3>你的资料放在哪里</h3>
     <p>文件、笔记、录音、已保存的分析结果和排序只写入当前浏览器，不会同步到网站仓库。共用同一浏览器配置的使用者能访问同一份资料。</p>
     <p class="info-box">${icon('HardDrive',16)}<span>${storage==='memory'?'目前只能临时保存，关闭前请立即导出。':storage==='idb'?'当前使用浏览器的 IndexedDB。':'当前使用浏览器的 localStorage。'}清除网站数据、换设备或换网址前，请备份。</span></p>
+    <button type="button" id="release-history" class="outlined">知屿 ${esc(appVersion)} · 查看更新说明 ${icon('ChevronRight',15)}</button>
     <h3>断网使用</h3><p id="shell-status">${esc(shellStatus)}</p>
     <h3>联网范围</h3>
     <p>托管平台可能记录页面访问。关键词检索、二维码和离线摘句均在本机处理。主动查询论文时会向文献服务发送编号。只有确认调用 AI 或转写时才会发送相应内容给所选服务商。</p>
     </div>`,'导入与备份',()=>{showBackup();return false},'wide');
+  $('#release-history').onclick=releaseInfo;
 }
 
 // Ephemeral, explicitly scoped review. No notebook, attachment or URL fetches.
