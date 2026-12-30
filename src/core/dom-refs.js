@@ -1,0 +1,13 @@
+export const app = document.querySelector('#app');
+export const paper = document.querySelector('#paper');
+export const modal = document.querySelector('#dialog');
+export const search = document.querySelector('#search');
+export const popup = document.querySelector('#menu');
+export const desk = document.querySelector('#desk');
+export const side = document.querySelector('#nav');
+export const listPane = document.querySelector('#browser');
+export const readerPane = document.querySelector('#reader');
+export const question = document.querySelector('#qa-question');
+export const scope = document.querySelector('#qa-scope');
+export const results = document.querySelector('#qa-results');
+export const suggestionBar = document.querySelector('#suggestions');
