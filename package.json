@@ -1,0 +1,20 @@
+{
+  "name": "zhiyu",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "知屿 · 本地科研助手（模块化重构版）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "marked": "^17.0.5"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}

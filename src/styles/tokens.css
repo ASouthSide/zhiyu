@@ -1,0 +1,25 @@
+:root{
+  color-scheme:light;
+  --bg:#fff;--nav:#f6f8fc;--panel:#f3f6fa;--hover:#eaf0f8;
+  --ink:#182238;--body:#313d51;--muted:#58677e;--subtle:#6c7b92;--line:#e7ebf2;--edge:#dce3ee;
+  --brand:#4565e2;--vivid:#425fe0;--press:#304ed1;--accent:#3756d2;--tint:#e5ebff;--soft:#eef2ff;--active:#fff;--outline:#becdff;
+  --yellow:#f4ad2e;--red:#c73744;--quote:#f1f5ff;--mark:#ffec9e;
+  --font-size:16px;--radius:10px;--gutter:clamp(26px,3.6vw,76px);--bar-h:70px;
+  --shadow:0 15px 45px #1124471c,0 3px 9px #152a530d;
+  --nav-w:clamp(211px,16.8vw,262px);--list-w:clamp(286px,24.8vw,406px);--measure:865px;
+  --reading-font:inherit;--ai:#6945c6;--ai-bg:#f2edff;--ai-line:#e4dafc;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#192130;--nav:#151d2b;--panel:#222d40;--hover:#2a3850;--ink:#f3f6ff;--body:#d8e0f0;
+  --muted:#bac6dc;--subtle:#a1afc7;--line:#2c394e;--edge:#384863;--brand:#90afff;--accent:#a9c0ff;--vivid:#536be1;
+  --tint:#2b3e68;--soft:#233356;--active:#23324e;--outline:#475e93;--quote:#212f48;--red:#ff8b96;--mark:#78601d;
+  --ai:#cbb5ff;--ai-bg:#382e57;--ai-line:#514372;--shadow:0 18px 44px #030b1c55,0 3px 10px #030a1726;
+}
+:root[data-reading=serif]{--reading-font:"Iowan Old Style","Songti SC","SimSun","Noto Serif CJK SC",Georgia,serif}
+
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote{margin:0}
+body{overflow:hidden}
